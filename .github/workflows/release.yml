@@ -1,0 +1,78 @@
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '16.4'
+      - name: Validate version
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test -f "docs/releases/${GITHUB_REF_NAME#v}.md"
+      - name: Check
+        run: make check
+      - name: Prepare XcodeGen 2.48.0
+        run: |
+          set -euo pipefail
+          TOOL_DIR="$RUNNER_TEMP/maclip-xcodegen-2.48.0"
+          mkdir -p "$TOOL_DIR"
+          curl --fail --location --silent --show-error \
+            https://github.com/yonaskolb/XcodeGen/releases/download/2.48.0/xcodegen.zip \
+            -o "$TOOL_DIR/xcodegen.zip"
+          (cd "$TOOL_DIR" && echo '620c9f0dc10849f94728ab5df52d225ebab8187439dd6fee1925e59e80dff892  xcodegen.zip' | shasum -a 256 -c -)
+          unzip -q "$TOOL_DIR/xcodegen.zip" -d "$TOOL_DIR"
+          test "$("$TOOL_DIR/xcodegen/bin/xcodegen" --version)" = 'Version: 2.48.0'
+          echo "$TOOL_DIR/xcodegen/bin" >> "$GITHUB_PATH"
+      - name: Import signing identity
+        env:
+          P12_BASE64: ${{ secrets.SIGNING_P12_BASE64 }}
+          P12_PASSWORD: ${{ secrets.SIGNING_P12_PASSWORD }}
+        run: |
+          set -euo pipefail
+          : "${P12_BASE64:?SIGNING_P12_BASE64 is missing}"
+          : "${P12_PASSWORD:?SIGNING_P12_PASSWORD is missing}"
+          KEYCHAIN="$RUNNER_TEMP/maclip-signing.keychain-db"
+          KEYCHAIN_PASSWORD="$(openssl rand -hex 16)"
+          P12_FILE="$RUNNER_TEMP/maclip-signing.p12"
+          trap 'rm -f "$P12_FILE"' EXIT
+          umask 077
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          printf '%s' "$P12_BASE64" | base64 --decode > "$P12_FILE"
+          security import "$P12_FILE" -k "$KEYCHAIN" -P "$P12_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN" >/dev/null
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+      - name: Build signed DMG and verify resources
+        env:
+          RELEASE_DENYLIST: ${{ secrets.RELEASE_DENYLIST }}
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          MACLIP_VERSION="$VERSION" Scripts/release.sh "$VERSION"
+          (cd Artifacts && shasum -a 256 "Maclip-$VERSION.dmg" > "Maclip-$VERSION.dmg.sha256")
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          gh release create "$GITHUB_REF_NAME" "Artifacts/Maclip-$VERSION.dmg" \
+            "Artifacts/Maclip-$VERSION.dmg.sha256" --title "Maclip $VERSION" \
+            --notes-file "docs/releases/$VERSION.md"
+      - name: Remove temporary signing keychain
+        if: always()
+        run: |
+          KEYCHAIN="$RUNNER_TEMP/maclip-signing.keychain-db"
+          if [ -f "$KEYCHAIN" ]; then security delete-keychain "$KEYCHAIN"; fi

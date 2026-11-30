@@ -1,0 +1,128 @@
+/* Menu Bar */
+"menu.accessibility" = "Accessibility";
+"menu.search" = "Search...";
+"menu.fuzzyMode" = "Fuzzy Mode";
+"menu.exactMode" = "Exact Mode";
+"menu.launchAtLogin" = "Launch at Login";
+"menu.autoPaste" = "Auto Paste";
+"menu.pinyinSearch" = "Pinyin Search";
+"menu.showPreview" = "Show Preview";
+"menu.settings" = "Settings...";
+"menu.quit" = "Quit";
+
+/* Settings */
+"settings.title" = "Maclip Settings";
+"settings.launchAtLogin" = "Launch at login";
+"settings.autoPaste" = "Paste immediately after selection";
+"settings.pinyinSearch" = "Pinyin search";
+"settings.showPreview" = "Show preview";
+"settings.showAllOnOpen" = "List all on start";
+"settings.hotkey" = "Hotkey";
+"settings.searchMode" = "Search mode";
+"settings.searchMode.fuzzy" = "Fuzzy";
+"settings.searchMode.exact" = "Exact";
+"settings.maxStorage" = "History storage limit";
+"settings.history" = "History";
+"settings.clear" = "Clear all history…";
+"settings.accessibility" = "Accessibility";
+"settings.accessibility.grant" = "Grant…";
+"settings.accessibility.required" = "Accessibility permission required";
+"settings.maxStorage.note" = "Oldest records are removed when the limit is exceeded";
+
+/* Accessibility Permission Alert */
+"accessibility.alert.title" = "Accessibility Permission";
+"accessibility.alert.message" = "Maclip needs Accessibility access to paste from clipboard history. Without it, picking an item only copies — you'll have to press ⌘V yourself.";
+"accessibility.alert.openSettings" = "Open Settings";
+"accessibility.alert.later" = "Later";
+
+/* Search Panel */
+"search.empty" = "No matches";
+"item.image" = "Image";
+
+/* Clear History Alert */
+"alert.clearTitle" = "Clear All History?";
+"alert.clearMessage" = "This will permanently delete all clipboard history, including database backups. This cannot be undone.";
+"alert.clear" = "Clear";
+"alert.cancel" = "Cancel";
+
+/* Pasteboard access hint (macOS 15.4+) */
+"access.pasteboard.hint" = "Maclip can't read the clipboard — allow it in System Settings > Privacy & Security > Paste from Other Apps.";
+"alert.ok" = "OK";
+
+/* Design A — search bar */
+"preview.accessibility" = "Clipboard content preview";
+"search.accessibility" = "Search history";
+"search.hint.type" = "Type";
+"search.hint.time" = "Time";
+"search.hint.app" = "App";
+"search.type.text" = "Text, with or without formatting";
+"search.type.image" = "Screenshots, images and image files";
+"search.type.file" = "Copied files and folders";
+"search.type.url" = "Web addresses";
+"search.duration.minutes" = "within %d min";
+"search.duration.hours" = "within %d hr";
+"search.duration.days" = "within %d days";
+"search.duration.weeks" = "within %d weeks";
+"search.duration.day" = "within %d day";
+"search.duration.week" = "within %d week";
+
+/* Design A — row titles */
+"row.image" = "Image %1$@ %2$@";
+"row.files" = "· %d files";
+"row.pdf" = "PDF";
+
+/* Design A — time */
+"time.justNow" = "Just now";
+"time.minutes" = "%d min";
+"time.yesterday" = "Yesterday";
+"time.today" = "Today";
+
+/* Design A — info table */
+"info.length" = "Length";
+"info.size" = "Dimensions";
+"info.format" = "Format";
+"info.count" = "Files";
+"info.pages" = "Pages";
+"info.source" = "Source";
+"info.time" = "Time";
+"info.colorspace" = "Color space";
+"info.charsLines" = "%1$@ chars, %2$d lines";
+"info.chars" = "%d chars";
+"info.filesTotal" = "%1$d files, %2$@ total";
+"info.pagesSize" = "%1$d pages, %2$@";
+
+/* Design A — preview */
+"preview.truncated" = "Showing first 500 lines";
+"preview.file.missing" = "Moved or deleted";
+"format.plain" = "Plain Text";
+
+/* Design A — menu */
+"menu.open" = "Open Maclip";
+/* Paste refusal (write-back of non-restorable records) */
+"paste.notRewritable" = "Can't paste this item:\n%@";
+"paste.reason.truncated" = "Over size limit, content was not saved: %@";
+"paste.reason.deferred" = "Promised content never arrived: %@";
+"paste.partial" = "Pasted, but omitted representations that were not fully saved: %@";
+"paste.manualHint" = "Copied — press ⌘V to paste";
+
+/* Schema migration failure */
+"schema.migration.failed" = "History recording is stopped: database upgrade failed at %1$@ (backup: %2$@).";
+"schema.migration.noBackup" = "no backup could be created";
+"info.filesCount" = "%d files";
+"preview.empty" = "No matching items";
+"schema.migration.fromNewerVersion" = "This database comes from a newer Maclip version (%1$@); recording is stopped to protect it.";
+"preview.typeOnly" = "%@ content";
+"info.size2" = "Size";
+"preview.emptyHistory" = "Nothing here yet — copy something to get started.";
+"time.minutesAgo" = "%d min ago";
+"detail.rich" = "Formatted";
+"detail.linesTotal" = "%d lines total";
+"detail.filesTotal" = "%@ total";
+"detail.pages" = "%d pages total";
+"menu.edit" = "Edit";
+"menu.undo" = "Undo";
+"menu.redo" = "Redo";
+"menu.cut" = "Cut";
+"menu.copy" = "Copy";
+"menu.paste" = "Paste";
+"menu.selectAll" = "Select All";

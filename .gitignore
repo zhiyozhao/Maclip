@@ -1,0 +1,23 @@
+# SwiftPM / Xcode
+.build/
+.swiftpm/
+*.xcodeproj/
+xcuserdata/
+DerivedData/
+.local/
+.env
+.env.*
+!.env.example
+*.p12
+*.key
+.release-denylist
+.release-denylist.*
+.playwright-cli/
+
+# Build / packaging artifacts
+Artifacts/
+*.dmg
+*.app/
+
+# macOS
+.DS_Store

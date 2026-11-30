@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hans" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Maclip：用拼音找回复制过的东西。macOS 本地剪贴板历史。">
+  <title>Maclip — 用拼音找回复制过的东西</title>
+  <link rel="icon" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <nav aria-label="Language and source">
+    <a class="github" href="https://github.com/zhiyozhao/Maclip" aria-label="GitHub"><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.3 11.3 0 0 0-3.57 22c.56.1.77-.24.77-.54v-2.1c-3.15.68-3.82-1.33-3.82-1.33-.51-1.31-1.26-1.66-1.26-1.66-1.03-.71.08-.7.08-.7 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.4-1.23.72-1.51-2.52-.28-5.17-1.26-5.17-5.62 0-1.24.44-2.25 1.17-3.04-.12-.29-.51-1.44.11-3 0 0 .96-.3 3.1 1.16a10.8 10.8 0 0 1 5.65 0c2.15-1.46 3.1-1.16 3.1-1.16.62 1.56.23 2.71.11 3 .73.79 1.17 1.8 1.17 3.04 0 4.37-2.65 5.33-5.18 5.61.41.35.77 1.04.77 2.1v3.1c0 .3.2.65.78.54A11.3 11.3 0 0 0 12 .8Z"/></svg></a>
+    <button data-language="zh" aria-pressed="true">中</button><span>/</span><button data-language="en" aria-pressed="false">EN</button>
+  </nav>
+  <main>
+    <section class="hero">
+      <h1><img src="assets/icon.png" width="68" height="68" alt="Maclip"></h1>
+      <p class="tagline" lang="zh-Hans">用拼音找回复制过的东西。</p>
+      <p class="tagline" lang="en">Find what you copied, with a few letters of pinyin.</p>
+      <div class="demo-wrap">
+        <div class="panel" id="demo" role="img" aria-label="Maclip 合成界面演示：拼音搜索收货地址">
+          <div class="searchbar"><span class="search-icon" aria-hidden="true">⌕</span><span class="query">shdz</span><span class="caret"></span><span class="syntax"># Type　@ Time　&gt; App</span></div>
+          <div class="columns">
+            <div class="results">
+              <div class="group"><span lang="zh-Hans">今天</span><span lang="en">Today</span></div>
+              <div class="row selected"><span class="source">▤</span><div><strong><mark>收</mark><mark>货</mark><mark>地</mark><mark>址</mark></strong><small><span lang="zh-Hans">备忘录</span><span lang="en">Notes</span> <span class="age">2m</span></small></div><span class="return">↩</span></div>
+              <div class="row"><span class="source">▤</span><div><strong><span lang="zh-Hans">周末</span><span lang="en">Weekend </span><mark>收</mark><mark>货</mark><mark>地</mark><mark>址</mark></strong><small><span lang="zh-Hans">备忘录</span><span lang="en">Notes</span> <span class="age">18m</span></small></div></div>
+              <div class="row"><span class="source terminal">⌘</span><div><strong><mark>s</mark><mark>h</mark>ipping_<mark>d</mark>etails.<mark>z</mark>ip</strong><small>Finder <span class="age">1h</span></small></div></div>
+              <div class="group older"><span lang="zh-Hans">昨天</span><span lang="en">Yesterday</span></div>
+              <div class="row"><span class="source">▤</span><div><strong><mark>收</mark><mark>货</mark><mark>地</mark><mark>址</mark><span lang="zh-Hans">（备用）</span><span lang="en"> (alternate)</span></strong><small><span lang="zh-Hans">备忘录</span><span lang="en">Notes</span> <span class="age">1d</span></small></div></div>
+            </div>
+            <div class="preview"><div class="preview-header"><span lang="zh-Hans">文本</span><span lang="en">Text</span><span>⌘C</span></div><div class="document"><h2><mark>收</mark><mark>货</mark><mark>地</mark><mark>址</mark></h2><p lang="zh-Hans">示例收件人<br>示例路 12 号，3 楼<br>到达后请放在前台。</p><p lang="en">Example recipient<br>12 Example Road, Floor 3<br>Please leave the parcel at reception.</p><p class="muted" lang="zh-Hans">周一至周五，9:00–18:00</p><p class="muted" lang="en">Monday–Friday, 9:00–18:00</p></div><div class="scrollbar"></div></div>
+          </div>
+          <div class="status"><span lang="zh-Hans">4 条记录</span><span lang="en">4 records</span><span>↑ ↓ <span lang="zh-Hans">选择</span><span lang="en">Select</span>　↩ <span lang="zh-Hans">粘贴</span><span lang="en">Paste</span>　esc <span lang="zh-Hans">关闭</span><span lang="en">Close</span></span></div>
+        </div>
+        <p class="demo-caption"><span lang="zh-Hans">⌃Space 打开，输入拼音，回车粘贴。演示内容均为虚构。</span><span lang="en">⌃Space to open. Type pinyin. Return to paste. Invented demo content.</span></p>
+      </div>
+    </section>
+    <div class="content">
+      <section class="story">
+        <h2 lang="zh-Hans">记得读音，就能找到。</h2><h2 lang="en">Remember how it sounds.</h2>
+        <p lang="zh-Hans">全拼、首字母、汉字可以混着打。最后一个音节还没打完，结果就已经在了。</p><p lang="en">Mix full pinyin, initials and Chinese characters. Results appear before you finish the last syllable.</p>
+        <table><thead><tr><th lang="zh-Hans">输入</th><th lang="en">Type</th><th lang="zh-Hans">找到</th><th lang="en">Find</th></tr></thead><tbody><tr><td><code>shdz</code> / <code>shouhdz</code></td><td>收货地址</td></tr><tr><td><code>bwl</code> / <code>备wl</code> / <code>beiwa</code></td><td>备忘录</td></tr><tr><td><code>59xl</code> / <code>59xilie</code></td><td>59 系列</td></tr><tr><td><code>lvse</code> / <code>en</code></td><td>绿色 / 嗯</td></tr></tbody></table>
+        <p lang="zh-Hans">多音字的不同读音都能搜。拼写按输入法习惯：v 表示 ü，xvan 也能找到“宣”。文件按文件名找，图片不做文字识别。</p><p lang="en">Alternate pronunciations work equally. Use familiar input-method spellings: v for ü, or xvan for 宣. Search files by filename; images have no OCR.</p>
+      </section>
+      <section class="story">
+        <h2 lang="zh-Hans">再缩小一点范围。</h2><h2 lang="en">A little more specific.</h2>
+        <p lang="zh-Hans">空格隔开多个词，每个都要匹配。再加上类型、时间或应用，就不用在一长串历史里翻找。</p><p lang="en">Separate words with spaces to require each one. Add a type, age or source app to narrow the history.</p>
+        <div class="query-example"><code><b>#file</b> <b>@1w</b> 报价</code><span lang="zh-Hans">最近一周的报价文件</span><span lang="en">Quote files copied in the last week</span></div>
+        <dl><dt><code>#text #image #file #url</code></dt><dd lang="zh-Hans">文本、图片、文件、链接；中文也可以。图片文件同时属于图片和文件。</dd><dd lang="en">Text, images, files and links. Chinese names also work. Image files belong to both image and file.</dd><dt><code>@3h</code></dt><dd lang="zh-Hans">最近 3 小时。也可以用分钟 m、天 d、周 w。</dd><dd lang="en">The last 3 hours. Also minutes m, days d and weeks w.</dd><dt><code>&gt;notes</code> / <code>&gt;备忘录</code></dt><dd lang="zh-Hans">从哪个应用复制的。输入 &gt; 后用拼音查候选，Tab 补全。</dd><dd lang="en">The app it came from. Use pinyin to find suggestions after &gt;, then Tab to complete.</dd><dt><code>'bwl</code> / <code>!临时</code></dt><dd lang="zh-Hans">连续匹配；或排除连续匹配的记录。</dd><dd lang="en">Require consecutive matching, or exclude a consecutive match.</dd></dl>
+        <p lang="zh-Hans">只有完整的过滤词才变蓝生效。#im、@3、&gt;bei 都按普通文字搜。<a href="https://github.com/zhiyozhao/Maclip/blob/main/docs/search.md">查看全部规则</a></p><p lang="en">Only complete filters turn blue and take effect. #im, @3 and &gt;bei remain plain search text. <a href="https://github.com/zhiyozhao/Maclip/blob/main/docs/search.md">All search rules</a></p>
+      </section>
+      <section class="install" id="install">
+        <h2 lang="zh-Hans">装进菜单栏。</h2><h2 lang="en">Keep it in the menu bar.</h2>
+        <p lang="zh-Hans">需要 macOS 14 或更新版本。</p><p lang="en">Requires macOS 14 or later.</p>
+        <pre><code>brew install --cask zhiyozhao/tap/maclip</code></pre>
+        <p lang="zh-Hans">或者<a href="https://github.com/zhiyozhao/Maclip/releases/latest">下载 DMG</a>，把 Maclip 拖进“应用程序”。DEV X 签名，未经 Apple 公证。首次打开如果被拦住，请在“系统设置 → 隐私与安全性”里选择“仍要打开”。</p><p lang="en">Or <a href="https://github.com/zhiyozhao/Maclip/releases/latest">download the DMG</a> and drag Maclip to Applications. DEV X signed, not Apple-notarized. If macOS blocks the first launch, choose Open Anyway in System Settings → Privacy & Security.</p>
+        <p lang="zh-Hans">自动贴回原应用需要辅助功能权限。不授权也能用，选中后自己按 ⌘V。默认快捷键 ⌃Space 可以在设置里更改。</p><p lang="en">Automatic paste-back needs Accessibility access. Without it, select an item and press ⌘V. Change the default ⌃Space shortcut in Settings.</p>
+      </section>
+      <section class="story last">
+        <h2 lang="zh-Hans">历史留在这台 Mac。</h2><h2 lang="en">Your history stays on this Mac.</h2>
+        <p lang="zh-Hans">不上传。保留数量和存储大小由你设置，也可以一次清空。带有密码、隐藏或临时标记的内容会跳过；没有标记的敏感文字仍可能被记录。</p><p lang="en">No uploads. Set retention and storage limits, or clear everything. Clipboard data marked as a password, concealed or transient is skipped; unmarked sensitive text may still be recorded.</p>
+        <p lang="zh-Hans">卸载前先关掉设置里的“开机启动”。普通卸载保留历史，<code>brew uninstall --zap --cask maclip</code> 会连历史一起删除。</p><p lang="en">Turn off Launch at login before uninstalling. A normal uninstall keeps history; <code>brew uninstall --zap --cask maclip</code> deletes it too.</p>
+      </section>
+      <footer>Maclip　<a href="https://github.com/zhiyozhao/Maclip/blob/main/LICENSE">MIT © zhiyozhao</a></footer>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+name: Maclip
+options:
+  minimumXcodeGenVersion: 2.48.0
+  deploymentTarget:
+    macOS: '14.0'
+  developmentLanguage: en
+packages:
+  MaclipCore:
+    path: .
+  KeyboardShortcuts:
+    url: https://github.com/sindresorhus/KeyboardShortcuts
+    exactVersion: 2.4.0
+targets:
+  Maclip:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/Maclip
+    dependencies:
+      - package: MaclipCore
+      - package: KeyboardShortcuts
+    settings:
+      base:
+        INFOPLIST_FILE: Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        PRODUCT_BUNDLE_IDENTIFIER: com.zhiyozhao.maclip
+        SWIFT_VERSION: '6.0'
+        # The app and its package core share package-scoped APIs.
+        MACLIP_PACKAGE_IDENTITY: maclip
+        OTHER_SWIFT_FLAGS: '$(inherited) -package-name $(MACLIP_PACKAGE_IDENTITY) -file-prefix-map $(SRCROOT)=. -debug-prefix-map $(SRCROOT)=.'
+        CODE_SIGNING_ALLOWED: NO
+        ENABLE_HARDENED_RUNTIME: NO
+        ENABLE_APP_SANDBOX: NO
+      configs:
+        Release:
+          DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
+          STRIP_INSTALLED_PRODUCT: YES
+          COPY_PHASE_STRIP: YES
+schemes:
+  Maclip:
+    build:
+      targets:
+        Maclip: all

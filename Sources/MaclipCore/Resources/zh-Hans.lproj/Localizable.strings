@@ -1,0 +1,128 @@
+/* Menu Bar */
+"menu.accessibility" = "辅助功能";
+"menu.search" = "搜索...";
+"menu.fuzzyMode" = "模糊模式";
+"menu.exactMode" = "精确模式";
+"menu.launchAtLogin" = "开机启动";
+"menu.autoPaste" = "自动粘贴";
+"menu.pinyinSearch" = "拼音搜索";
+"menu.showPreview" = "显示预览";
+"menu.settings" = "设置...";
+"menu.quit" = "退出";
+
+/* Settings */
+"settings.title" = "Maclip 设置";
+"settings.launchAtLogin" = "登录时启动";
+"settings.autoPaste" = "选中后直接粘贴";
+"settings.pinyinSearch" = "拼音搜索";
+"settings.showPreview" = "显示预览";
+"settings.showAllOnOpen" = "启动时列出全部";
+"settings.hotkey" = "快捷键";
+"settings.searchMode" = "搜索模式";
+"settings.searchMode.fuzzy" = "模糊";
+"settings.searchMode.exact" = "精确";
+"settings.maxStorage" = "历史最多占用";
+"settings.history" = "历史记录";
+"settings.clear" = "清除全部历史…";
+"settings.accessibility" = "辅助功能";
+"settings.accessibility.grant" = "授权…";
+"settings.accessibility.required" = "需要辅助功能权限";
+"settings.maxStorage.note" = "超出后自动删除最旧的记录";
+
+/* Accessibility Permission Alert */
+"accessibility.alert.title" = "需要辅助功能权限";
+"accessibility.alert.message" = "Maclip 需要辅助功能权限才能从剪切板历史中自动粘贴。未授权时，选中条目只会复制，需要你自己按 ⌘V。";
+"accessibility.alert.openSettings" = "打开设置";
+"accessibility.alert.later" = "稍后";
+
+/* Search Panel */
+"search.empty" = "无匹配结果";
+"item.image" = "图片";
+
+/* Clear History Alert */
+"alert.clearTitle" = "清除所有历史？";
+"alert.clearMessage" = "将永久删除所有剪切板历史，包括数据库备份，此操作不可撤销。";
+"alert.clear" = "清除";
+"alert.cancel" = "取消";
+
+/* Pasteboard access hint (macOS 15.4+) */
+"access.pasteboard.hint" = "Maclip 读不到剪贴板：请在 系统设置 > 隐私与安全性 >“粘贴自其他 App”中允许。";
+"alert.ok" = "好";
+
+/* Design A — search bar */
+"preview.accessibility" = "剪贴板内容预览";
+"search.accessibility" = "搜索历史";
+"search.hint.type" = "类型";
+"search.hint.time" = "时间";
+"search.hint.app" = "应用";
+"search.type.text" = "文字和带格式的文字";
+"search.type.image" = "截图、图片和图片文件";
+"search.type.file" = "复制的文件和文件夹";
+"search.type.url" = "网址";
+"search.duration.minutes" = "%d分钟内";
+"search.duration.hours" = "%d小时内";
+"search.duration.days" = "%d天内";
+"search.duration.weeks" = "%d周内";
+"search.duration.day" = "%d天内";
+"search.duration.week" = "%d周内";
+
+/* Design A — row titles */
+"row.image" = "图片 %1$@ %2$@";
+"row.files" = "等 %d 个文件";
+"row.pdf" = "PDF";
+
+/* Design A — time */
+"time.justNow" = "刚刚";
+"time.minutes" = "%d分钟";
+"time.yesterday" = "昨天";
+"time.today" = "今天";
+
+/* Design A — info table */
+"info.length" = "长度";
+"info.size" = "尺寸";
+"info.format" = "格式";
+"info.count" = "数量";
+"info.pages" = "页数";
+"info.source" = "来源";
+"info.time" = "时间";
+"info.colorspace" = "色彩空间";
+"info.charsLines" = "%1$@ 字符，%2$d 行";
+"info.chars" = "%d 字符";
+"info.filesTotal" = "%1$d 个文件，共 %2$@";
+"info.pagesSize" = "%1$d 页，%2$@";
+
+/* Design A — preview */
+"preview.truncated" = "仅显示前 500 行";
+"preview.file.missing" = "已移动或删除";
+"format.plain" = "纯文本";
+
+/* Design A — menu */
+"menu.open" = "打开 Maclip";
+/* Paste refusal (write-back of non-restorable records) */
+"paste.notRewritable" = "无法粘贴这条记录：\n%@";
+"paste.reason.truncated" = "超出大小上限，内容未保存：%@";
+"paste.reason.deferred" = "延迟内容从未提供：%@";
+"paste.partial" = "已粘贴，但省略了未完整保存的表示：%@";
+"paste.manualHint" = "已复制，按 ⌘V 粘贴";
+
+/* Schema migration failure */
+"schema.migration.failed" = "历史记录已停止：数据库升级在 %1$@ 失败（备份位于 %2$@）。";
+"schema.migration.noBackup" = "未能创建备份";
+"info.filesCount" = "%d 个文件";
+"preview.empty" = "没有匹配的记录";
+"schema.migration.fromNewerVersion" = "数据库来自更新的 Maclip 版本（%1$@），已停止记录以免损坏数据。";
+"preview.typeOnly" = "%@ 内容";
+"info.size2" = "大小";
+"preview.emptyHistory" = "还没有记录，复制点什么试试";
+"time.minutesAgo" = "%d 分钟前";
+"detail.rich" = "带格式";
+"detail.linesTotal" = "共 %d 行";
+"detail.filesTotal" = "共 %@";
+"detail.pages" = "共 %d 页";
+"menu.edit" = "编辑";
+"menu.undo" = "撤销";
+"menu.redo" = "重做";
+"menu.cut" = "剪切";
+"menu.copy" = "拷贝";
+"menu.paste" = "粘贴";
+"menu.selectAll" = "全选";
