@@ -1,6 +1,6 @@
 # Development
 
-Maclip requires macOS 14 or later and Swift 6. Use Xcode 16.4 and XcodeGen
+Maclip requires macOS 14 or later and Swift 6.2. Use Xcode 26.3 and XcodeGen
 2.48.0 for the application bundle. Package.resolved pins the same dependencies
 for the native app and SwiftPM tests. See [third-party notices](THIRD_PARTY.md).
 

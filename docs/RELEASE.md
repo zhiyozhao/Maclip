@@ -6,7 +6,7 @@ publication require maintainer approval.
 
 ## Local verification
 
-Use macOS 14+, Xcode 16.4, XcodeGen 2.48.0 and an existing DEV X signing identity.
+Use macOS 14+, Xcode 26.3, XcodeGen 2.48.0 and an existing DEV X signing identity.
 Never add a certificate or its password to this repository.
 
 The scanner always rejects personal home paths and build paths. Private markers
